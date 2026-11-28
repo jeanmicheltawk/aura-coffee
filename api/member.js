@@ -4,7 +4,7 @@ import {
   generateRegistrationOptions, verifyRegistrationResponse,
   generateAuthenticationOptions, verifyAuthenticationResponse,
 } from "@simplewebauthn/server";
-import { q, handler, fail, sign, verify, signQr, rp, sha, beirut, hhmm, settings, UNLOCK_SEC, rid } from "./_lib.js";
+import { q, handler, fail, sign, verify, signQr, rp, sha, beirut, hhmm, settings, isOpen, nowDec, UNLOCK_SEC, rid } from "./_lib.js";
 
 async function inviteFor(token) {
   const r = await q(`select i.pass_id, i.expires_at, i.used_at, p.name, p.status, p.expires_at as pass_exp
@@ -27,11 +27,14 @@ async function cardInfo(passId) {
     id: p.id, name: p.name, photo: p.photo, status: p.status,
     expires: new Date(p.expires_at).toISOString(), expired: new Date(p.expires_at) < new Date(),
     usedToday: used[0] ? hhmm(used[0].at) : null, visits: visits[0].n,
-    open: s.open, close: s.close, hour: now.hour, inWindow: now.hour >= s.open && now.hour < s.close,
+    open: s.open, close: s.close, hour: nowDec(now), inWindow: isOpen(s, now),
   };
 }
 
 export default handler({
+  /* public: coffee hours for the intro screen */
+  async info() { const s = await settings(); return { open: s.open, close: s.close }; },
+
   /* 1. Customer scanned the activation QR at the counter */
   async invite({ token }, req) {
     const i = await inviteFor(token);

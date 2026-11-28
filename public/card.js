@@ -9,8 +9,8 @@
   /* ---------------- language ---------------- */
   const T = {
     en: {
-      brandSub: "Coffee pass", chipYear: "1 year · 1 coffee a day", cardTitle: "Coffee Pass", cardSub: "8 AM – 12 PM · Jounieh",
-      introH: "Your morning coffee, on us.", introP: "Pay $10 cash at AURA and get one free coffee every morning for a whole year.",
+      brandSub: "Coffee pass", chipYear: "1 year · 1 coffee a day", cardTitle: "Coffee Pass", cardSub: "Every day · Jounieh",
+      introH: "Your morning coffee, on us.", introP: "Pay $10 cash at AURA and get one free coffee every day for a whole year.",
       haveOne: "I already have a pass", open: "Open my card", opening: "Opening…",
       lockedH: "Locked", lockedP: "Only your face or fingerprint opens this card.",
       joinH: n => `Welcome, ${n}`, joinP: "Lock this pass to your phone. Only you can open it: no password, nothing to share.",
@@ -18,13 +18,13 @@
       showQr: "Show this to the barista", nextIn: "New code every few seconds. Screenshots don't work.",
       usedH: "Enjoy!", usedP: t => `Today's coffee was served at ${t}. See you tomorrow morning.`,
       earlyH: "Not yet", earlyP: (o, c) => `Your coffee is served every day from ${fmtH(o)} to ${fmtH(c)}.`,
-      lateH: "See you tomorrow", lateP: (o, c) => `Coffee time is ${fmtH(o)} – ${fmtH(c)}. Come back tomorrow morning.`,
+      lateH: "See you tomorrow", lateP: (o, c) => `Coffee time is ${fmtH(o)} – ${fmtH(c)}. See you tomorrow.`,
       expiredH: "Pass ended", expiredP: "Your year is over. Renew it at the counter for another year.",
       suspendedH: "On hold", suspendedP: "Please speak to the AURA team at the counter.",
       validTo: "Valid until", coffees: "Coffees", relock: "Card locks itself in", lockNow: "Lock",
       addHome: "Add it to your home screen", addHomeIos: "<b>iPhone:</b> tap Share, then <b>Add to Home Screen</b>.",
       addHomeAnd: "<b>Android:</b> tap the ⋮ menu, then <b>Add to Home screen</b>.",
-      howH: "How it works", how1: "Open the card with your face or fingerprint.", how2: "Show the moving code to the barista between 8 AM and 12 PM.",
+      howH: "How it works", how1: "Open the card with your face or fingerprint.", how2: (o, c) => `Show the moving code to the barista between ${fmtH(o)} and ${fmtH(c)}.`,
       how3: "One coffee a day, any drink, for 365 days.",
       e: {
         invite_used: "This activation code was already used. Ask the barista for a new one.",
@@ -40,8 +40,8 @@
       },
     },
     ar: {
-      brandSub: "بطاقة القهوة", chipYear: "سنة · قهوة كل يوم", cardTitle: "بطاقة القهوة", cardSub: "٨ صباحاً – ١٢ ظهراً · جونية",
-      introH: "قهوتك الصباحية علينا.", introP: "ادفع ١٠$ نقداً في AURA واحصل على قهوة مجانية كل صباح لمدة سنة كاملة.",
+      brandSub: "بطاقة القهوة", chipYear: "سنة · قهوة كل يوم", cardTitle: "بطاقة القهوة", cardSub: "كل يوم · جونية",
+      introH: "قهوتك الصباحية علينا.", introP: "ادفع ١٠$ نقداً في AURA واحصل على قهوة مجانية كل يوم لمدة سنة كاملة.",
       haveOne: "عندي بطاقة", open: "افتح بطاقتي", opening: "جارٍ الفتح…",
       lockedH: "مقفلة", lockedP: "وجهك أو بصمتك فقط يفتحان هذه البطاقة.",
       joinH: n => `أهلاً ${n}`, joinP: "اربط البطاقة بهاتفك. أنت فقط تستطيع فتحها: لا كلمة سر ولا شيء للمشاركة.",
@@ -49,13 +49,13 @@
       showQr: "اعرض الرمز على الباريستا", nextIn: "رمز جديد كل بضع ثوانٍ. لقطة الشاشة لا تعمل.",
       usedH: "صحتين!", usedP: t => `قُدّمت قهوة اليوم الساعة ${t}. نراك صباح الغد.`,
       earlyH: "ليس بعد", earlyP: (o, c) => `تُقدَّم قهوتك كل يوم من ${fmtH(o)} حتى ${fmtH(c)}.`,
-      lateH: "نراك غداً", lateP: (o, c) => `وقت القهوة ${fmtH(o)} – ${fmtH(c)}. عد صباح الغد.`,
+      lateH: "نراك غداً", lateP: (o, c) => `وقت القهوة ${fmtH(o)} – ${fmtH(c)}. نراك غداً.`,
       expiredH: "انتهت البطاقة", expiredP: "انتهت سنتك. جدّدها عند الكاونتر لسنة أخرى.",
       suspendedH: "موقوفة", suspendedP: "يرجى التحدث مع فريق AURA عند الكاونتر.",
       validTo: "صالحة حتى", coffees: "فناجين", relock: "تُقفل البطاقة بعد", lockNow: "اقفل",
       addHome: "أضفها إلى الشاشة الرئيسية", addHomeIos: "<b>آيفون:</b> اضغط مشاركة ثم <b>إضافة إلى الشاشة الرئيسية</b>.",
       addHomeAnd: "<b>أندرويد:</b> اضغط القائمة ⋮ ثم <b>إضافة إلى الشاشة الرئيسية</b>.",
-      howH: "كيف تعمل", how1: "افتح البطاقة بوجهك أو بصمتك.", how2: "اعرض الرمز المتحرك على الباريستا بين ٨ صباحاً و١٢ ظهراً.",
+      howH: "كيف تعمل", how1: "افتح البطاقة بوجهك أو بصمتك.", how2: (o, c) => `اعرض الرمز المتحرك على الباريستا بين ${fmtH(o)} و${fmtH(c)}.`,
       how3: "قهوة واحدة يومياً، أي مشروب، لمدة ٣٦٥ يوماً.",
       e: {
         invite_used: "رمز التفعيل هذا استُخدم من قبل. اطلب رمزاً جديداً من الباريستا.",
@@ -74,10 +74,16 @@
   let lang = (() => { try { return localStorage.getItem("aura_lang") } catch { return null } })() || (/^ar/i.test(navigator.language) ? "ar" : "en");
   const t = (k, ...a) => { const v = T[lang][k] ?? T.en[k]; return typeof v === "function" ? v(...a) : v; };
   const err = k => T[lang].e[k] || T[lang].e.server;
+  // decimal hours → "8 AM", "11:30 PM" (8 = 8:00, 23.5 = 11:30 PM)
   function fmtH(h) {
-    if (lang === "ar") { const d = n => String(n).replace(/\d/g, x => "٠١٢٣٤٥٦٧٨٩"[x]); return h === 12 ? "١٢ ظهراً" : h < 12 ? d(h) + " صباحاً" : d(h - 12) + " مساءً"; }
-    return h === 0 || h === 24 ? "12 AM" : h === 12 ? "12 PM" : h < 12 ? h + " AM" : (h - 12) + " PM";
+    const H = Math.floor(h) % 24, m = Math.round((h % 1) * 60), mm = m ? ":" + String(m).padStart(2, "0") : "";
+    if (lang === "ar") {
+      const d = n => String(n).replace(/\d/g, x => "٠١٢٣٤٥٦٧٨٩"[x]);
+      return d((H % 12 || 12) + mm) + (H < 12 ? " صباحاً" : H < 15 ? " ظهراً" : " مساءً");
+    }
+    return (H % 12 || 12) + mm + (H < 12 ? " AM" : " PM");
   }
+  let hours = { open: 8, close: 23.5 };
   function applyLang() {
     document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     $("#lang").textContent = lang === "ar" ? "EN" : "ع"; $("#lang").setAttribute("aria-label", lang === "ar" ? "English" : "عربي");
@@ -132,7 +138,7 @@
       return;
     }
     face.innerHTML = `<div class="state"><div class="icon cup">☕</div><div class="big">${t("introH")}</div><p>${t("introP")}</p></div>`;
-    panel.innerHTML = `<div class="steps"><b>${t("howH")}</b><span>1. ${t("how1")}</span><span>2. ${t("how2")}</span><span>3. ${t("how3")}</span></div>
+    panel.innerHTML = `<div class="steps"><b>${t("howH")}</b><span>1. ${t("how1")}</span><span>2. ${t("how2", hours.open, hours.close)}</span><span>3. ${t("how3")}</span></div>
       ${supported ? btn("doOpen", t("haveOne"), "pill-ghost") : ""}${msg}`;
     $("#doOpen")?.addEventListener("click", doOpen);
   }
@@ -250,6 +256,7 @@
     api("invite", { token: joinToken }).then(o => { joinName = o.name.split(" ")[0]; applyLang(); })
       .catch(e => { view = seen() ? "locked" : "intro"; message = err(e.code); applyLang(); });
   } else view = seen() ? "locked" : "intro";
+  api("info").then(h => { hours = h; render(); }).catch(() => {});
   applyLang();
   cardEl.classList.add("enter");
   addEventListener("hashchange", () => { if (/join=/.test(location.hash)) location.reload(); });

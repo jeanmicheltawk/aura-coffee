@@ -43,7 +43,7 @@
       showInvite: "Show activation QR",
       addStaff: "Add staff", role: "Role", roleStaff: "Barista", roleOwner: "Manager (owner rights)", pin6: "6-digit PIN", save: "Save",
       resetPin: "New PIN", deactivate: "Disable", activate: "Enable", served30: "served", sold30: "sold",
-      openH: "Coffee from (hour)", closeH: "Until (hour)", price: "Pass price", currency: "Currency", saved: "Saved",
+      openH: "Free coffee from", closeH: "Until", price: "Pass price", currency: "Currency", saved: "Saved",
       lr: { served: "Served", relinked: "Moved to new phone", used_today: "Already used today", qr_used: "Code reused", qr_expired: "Old code / screenshot", not_aura: "Not an AURA pass", outside_hours: "Outside hours", expired: "Expired", suspended: "On hold", not_active: "Not activated", no_pass: "Unknown pass" },
       e: { wrong_pin: "Wrong PIN.", wrong_password: "Wrong password.", too_many_tries: "Too many tries. Wait 15 minutes.", login: "Please log in again.",
         name: "Enter the full name.", phone: "Enter a valid phone number.", photo: "Take a photo first.", pin: "PIN must be 6 digits.", name_taken: "That name is taken.",
@@ -86,7 +86,7 @@
       showInvite: "اعرض رمز التفعيل",
       addStaff: "أضف موظفاً", role: "الدور", roleStaff: "باريستا", roleOwner: "مدير (صلاحيات المالك)", pin6: "رمز من ٦ أرقام", save: "حفظ",
       resetPin: "رمز جديد", deactivate: "عطّل", activate: "فعّل", served30: "قدّم", sold30: "باع",
-      openH: "القهوة من (ساعة)", closeH: "حتى (ساعة)", price: "سعر البطاقة", currency: "العملة", saved: "تم الحفظ",
+      openH: "القهوة المجانية من", closeH: "حتى", price: "سعر البطاقة", currency: "العملة", saved: "تم الحفظ",
       lr: { served: "قُدّمت", relinked: "نُقلت لهاتف جديد", used_today: "استُخدمت اليوم", qr_used: "رمز مكرر", qr_expired: "رمز قديم / لقطة شاشة", not_aura: "ليست بطاقة AURA", outside_hours: "خارج الوقت", expired: "منتهية", suspended: "موقوفة", not_active: "غير مفعّلة", no_pass: "بطاقة مجهولة" },
       e: { wrong_pin: "رمز خاطئ.", wrong_password: "كلمة سر خاطئة.", too_many_tries: "محاولات كثيرة. انتظر ١٥ دقيقة.", login: "سجّل الدخول مجدداً.",
         name: "أدخل الاسم الكامل.", phone: "أدخل رقماً صحيحاً.", photo: "التقط صورة أولاً.", pin: "الرمز ٦ أرقام.", name_taken: "الاسم مستخدم.",
@@ -96,7 +96,7 @@
   let lang = (() => { try { return localStorage.getItem("aura_staff_lang") } catch { return null } })() || "en";
   const t = (k, ...a) => { const v = T[lang][k] ?? T.en[k]; return typeof v === "function" ? v(...a) : v; };
   const E = k => T[lang].e[k] || T[lang].e.server;
-  const fmtH = h => h === 0 || h === 24 ? "12 AM" : h === 12 ? "12 PM" : h < 12 ? h + " AM" : (h - 12) + " PM";
+  const fmtH = h => { const H = Math.floor(h) % 24, m = Math.round((h % 1) * 60), mm = m ? ":" + String(m).padStart(2, "0") : ""; return (H % 12 || 12) + mm + (H < 12 ? " AM" : " PM"); };   // 8 → "8 AM", 23.5 → "11:30 PM"
   const fmtDate = d => new Date(d).toLocaleDateString(lang === "ar" ? "ar-LB" : "en-GB", { day: "numeric", month: "short", year: "numeric" });
   const fmtTime = d => new Date(d).toLocaleString(lang === "ar" ? "ar-LB" : "en-GB", { timeZone: "Asia/Beirut", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 
@@ -245,7 +245,7 @@
     let why = "";
     if (!r.ok) {
       const f = T[lang].r[r.reason] || T.en.r[r.reason];
-      why = typeof f === "function" ? (r.reason === "used_today" ? f(r.usedAt, r.usedBy) : f(fmtH(8), fmtH(12))) : f || r.reason;
+      why = typeof f === "function" ? (r.reason === "used_today" ? f(r.usedAt, r.usedBy) : f(fmtH(r.open ?? 8), fmtH(r.close ?? 23.5))) : f || r.reason;
     }
     el.innerHTML = `${m?.photo ? `<img class="ph" src="${m.photo}" alt="">` : ""}
       <div class="sign">${r.ok ? "✓ " + t("okSign") : "✕ " + t("noSign")}</div>
@@ -394,7 +394,7 @@
     const max = Math.max(1, ...s.daily.map(d => d.n));
     const bars = days.map(d => { const n = (s.daily.find(x => x.day === d) || {}).n || 0; return `<div><em>${n || ""}</em><i style="height:${n / max * 100}%"></i><small>${+d.slice(8)}</small></div>`; }).join("");
     const hmax = Math.max(1, ...s.hours.map(h => h.n));
-    const hrs = []; for (let h = 6; h < 14; h++) { const n = (s.hours.find(x => x.h === h) || {}).n || 0; hrs.push(`<div><em>${n || ""}</em><i style="height:${n / hmax * 100}%;--c:var(--blue)"></i><small>${h}</small></div>`); }
+    const hrs = []; for (let h = 7; h < 24; h++) { const n = (s.hours.find(x => x.h === h) || {}).n || 0; hrs.push(`<div><em>${n || ""}</em><i style="height:${n / hmax * 100}%;--c:var(--blue)"></i><small>${h}</small></div>`); }
     $("#ov").innerHTML = `<p class="box plain" style="margin-bottom:12px">${esc(t("summary", s))}</p>
       <div class="kpis">
         ${k(s.served.today, t("kToday"), "var(--purple)")}${k(s.served.week, t("kWeek"), "var(--blue)")}${k(s.served.month, t("kMonth"), "var(--yellow)")}
@@ -430,10 +430,10 @@
   }
   async function settingsView() {
     let s; try { s = (await api("getSettings")).settings; } catch (e) { return oops(e); }
-    const hours = (sel, from, to) => Array.from({ length: to - from + 1 }, (_, i) => from + i).map(h => `<option value="${h}" ${h === sel ? "selected" : ""}>${fmtH(h)}</option>`).join("");
+    const hours = (sel, from, to) => Array.from({ length: (to - from) * 2 + 1 }, (_, i) => from + i / 2).map(h => `<option value="${h}" ${h === sel ? "selected" : ""}>${h === 24 ? "Midnight" : fmtH(h)}</option>`).join("");
     $("#ov").innerHTML = `<form class="box" id="stf">
-      <div class="field"><label for="o">${t("openH")}</label><select id="o">${hours(s.open, 0, 23)}</select></div>
-      <div class="field"><label for="c">${t("closeH")}</label><select id="c">${hours(s.close, 1, 24)}</select></div>
+      <div class="field"><label for="o">${t("openH")}</label><select id="o">${hours(s.open, 0, 23.5)}</select></div>
+      <div class="field"><label for="c">${t("closeH")}</label><select id="c">${hours(s.close, 0.5, 24)}</select></div>
       <div class="field"><label for="p">${t("price")}</label><input id="p" type="number" min="0" step="0.5" value="${s.price}"></div>
       <div class="field"><label for="cu">${t("currency")}</label><input id="cu" value="${esc(s.currency)}" maxlength="6"></div>
       <button class="pill pill-block">${t("save")}</button></form>`;

@@ -54,11 +54,16 @@ async function ready() {
 }
 
 /* ---------------- settings ---------------- */
-export const DEFAULTS = { open: 8, close: 12, price: 10, currency: "USD" };
+// Coffee window in Beirut time, as decimal hours: 8 = 8:00 AM, 23.5 = 11:30 PM (half-hour steps)
+export const DEFAULTS = { openAt: 8, closeAt: 23.5, price: 10, currency: "USD" };
 export async function settings() {
   const r = await q(`select value from settings where key = 'app'`);
-  return { ...DEFAULTS, ...(r[0]?.value || {}) };
+  const s = { ...DEFAULTS, ...(r[0]?.value || {}) };
+  return { ...s, open: s.openAt, close: s.closeAt };
 }
+// is the coffee window open right now (Beirut)?
+export const nowDec = (now = beirut()) => now.hour + now.minute / 60;
+export const isOpen = (s, now = beirut()) => nowDec(now) >= s.open && nowDec(now) < s.close;
 
 /* ---------------- time (Beirut) ---------------- */
 export function beirut(d = new Date()) {

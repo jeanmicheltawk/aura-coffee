@@ -2,7 +2,7 @@
 
 Built by Jay Motion for AURA Board Games (Jounieh, Lebanon).
 
-A customer pays **$10 cash** and gets **one free coffee a day (any drink), from 8 AM to 12 PM Beirut time, for one year**.
+A customer pays **$10 cash** and gets **one free coffee a day (any drink), from 8:00 AM to 11:30 PM Beirut time, for one year**. The owner can change the hours (half-hour steps) in Owner → Settings.
 
 - **Customer card:** `/`, on the customer's phone.
 - **Staff + owner app:** `/staff/`, on the counter phone or tablet.

@@ -2,7 +2,7 @@
    Owner (password = env OWNER_KEY): everything, plus staff accounts, settings, cash, full log. */
 import {
   q, handler, fail, sign, verify, readQr, rid, sha, hashPin, checkPin, sameSecret, clip, cleanPhone, cleanImage,
-  beirut, hhmm, settings, DEFAULTS, PASS_DAYS, INVITE_MIN,
+  beirut, hhmm, settings, isOpen, DEFAULTS, PASS_DAYS, INVITE_MIN,
 } from "./_lib.js";
 
 const SESSION_H = 12;
@@ -94,7 +94,7 @@ export default handler({
     if (p.status !== "active") return refuse("not_active");
     if (new Date(p.expires_at) < new Date()) return refuse("expired");
     const set = await settings(), now = beirut();
-    if (now.hour < set.open || now.hour >= set.close) return { ...(await refuse("outside_hours")), open: set.open, close: set.close };
+    if (!isOpen(set, now)) return { ...(await refuse("outside_hours")), open: set.open, close: set.close };
     // each QR works once, even inside its 25 seconds
     const fresh = await q(`insert into used_qr (nonce) values ($1) on conflict do nothing returning nonce`, [p.id + "." + r.nonce]);
     if (!fresh.length) return refuse("qr_used");
@@ -116,7 +116,7 @@ export default handler({
     const r = await q(`select count(*)::int as n from redemptions where day = $1`, [now.day]);
     const last = await q(`select r.at, p.name, p.thumb, r.staff from redemptions r join passes p on p.id = r.pass_id
       where r.day = $1 order by r.at desc limit 8`, [now.day]);
-    return { served: r[0].n, open: set.open, close: set.close, price: set.price, currency: set.currency, inWindow: now.hour >= set.open && now.hour < set.close,
+    return { served: r[0].n, open: set.open, close: set.close, price: set.price, currency: set.currency, inWindow: isOpen(set, now),
       last: last.map(x => ({ at: hhmm(x.at), name: x.name, thumb: x.thumb, staff: x.staff })) };
   },
 
@@ -246,13 +246,13 @@ export default handler({
     session(b, true);
     const s = b.settings || {};
     const v = {
-      open: Math.min(23, Math.max(0, parseInt(s.open ?? DEFAULTS.open, 10))),
-      close: Math.min(24, Math.max(1, parseInt(s.close ?? DEFAULTS.close, 10))),
+      openAt: Math.min(23.5, Math.max(0, Math.round(Number(s.open ?? DEFAULTS.openAt) * 2) / 2)),
+      closeAt: Math.min(24, Math.max(0.5, Math.round(Number(s.close ?? DEFAULTS.closeAt) * 2) / 2)),
       price: Math.max(0, Math.min(1000, Number(s.price ?? DEFAULTS.price))),
       currency: clip(s.currency || DEFAULTS.currency, 6).toUpperCase(),
     };
-    if (v.close <= v.open) throw fail(400, "hours");
+    if (v.closeAt <= v.openAt) throw fail(400, "hours");
     await q(`insert into settings (key, value) values ('app', $1::jsonb) on conflict (key) do update set value = excluded.value`, [JSON.stringify(v)]);
-    return { settings: v };
+    return { settings: await settings() };
   },
 });

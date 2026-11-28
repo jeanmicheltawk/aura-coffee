@@ -123,14 +123,17 @@ const old = Date.now; Date.now = () => old() - 60000; const stale = lib.signQr(u
 assert.equal((await S({ action: "scan", session: rita, qr: stale })).reason, "qr_expired"); ok("QR older than 25s refused");
 
 // hours
-await S({ action: "saveSettings", session: owner, settings: { open: 8, close: 12, price: 10 } });
-const h = lib.beirut().hour;
+await S({ action: "saveSettings", session: owner, settings: { open: 8, close: 23.5, price: 10 } });
+const bt = lib.beirut(), h = bt.hour + bt.minute / 60;
 const sold2 = await S({ action: "sell", session: rita, name: "Maya", phone: "71 999 888", photo: IMG, thumb: IMG });
 const maya = new Phone(); await activate(maya, sold2.invite.url);
 const mu = await unlock(maya);
 const hs = await S({ action: "scan", session: rita, qr: lib.signQr(mu.card.id) });
-if (h >= 8 && h < 12) assert.equal(hs.ok, true); else assert.equal(hs.reason, "outside_hours");
-ok(`8 AM–12 PM Beirut rule (now ${h}h → ${hs.ok ? "served" : hs.reason})`);
+if (h >= 8 && h < 23.5) assert.equal(hs.ok, true); else assert.equal(hs.reason, "outside_hours");
+ok(`8:00 AM–11:30 PM Beirut rule (now ${bt.hour}:${String(bt.minute).padStart(2, "0")} → ${hs.ok ? "served" : hs.reason})`);
+const st0 = (await S({ action: "getSettings", session: owner })).settings;
+assert.equal(st0.open, 8); assert.equal(st0.close, 23.5); ok("settings store half hours (8 → 23.5)");
+assert.equal((await M({ action: "info" })).close, 23.5); ok("public hours for the card intro");
 await openAllDay(owner);
 
 // suspend
