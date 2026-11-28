@@ -47,6 +47,8 @@ async function ready() {
       `create table if not exists sales (id bigserial primary key, at timestamptz not null default now(), pass_id text,
         kind text not null, amount numeric not null, staff text)`,
       `create table if not exists settings (key text primary key, value jsonb not null)`,
+      `create table if not exists login_fails (id bigserial primary key, k text not null, at timestamptz not null default now())`,
+      `create index if not exists login_fails_k on login_fails (k, at)`,
     ];
     for (const s of ddl) await raw(s);
   })().catch(e => { _ready = null; throw e; });

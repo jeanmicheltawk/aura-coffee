@@ -48,7 +48,7 @@ Static pages, Vercel Functions (Node, ESM) and Neon Postgres. Tables are created
 |---|---|
 | `DATABASE_URL` | Neon Postgres connection string |
 | `APP_SECRET` | Random string, 32+ characters. Signs every QR and session. Changing it logs everyone out and invalidates QR codes, but not passkeys. |
-| `OWNER_KEY` | Owner password, 10+ characters |
+| `OWNER_KEY` | Owner password, 6+ characters (5 wrong tries lock owner login for 15 min) |
 | `RP_ID` | *(optional)* Pin passkeys to one domain, e.g. `aura-coffee.jaymotion.tech`. |
 
 ⚠️ **Passkeys belong to the domain.** If the domain changes later, every customer must re-link their phone. Pick the final domain before launch.

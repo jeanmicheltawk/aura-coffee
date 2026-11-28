@@ -6,7 +6,6 @@ import {
 } from "./_lib.js";
 
 const SESSION_H = 12;
-const ownerFails = new Map();
 
 function session(b, ownerOnly) {
   const s = verify(b.session, "s");
@@ -39,11 +38,20 @@ export default handler({
   async login({ name, pin, ownerKey }, req) {
     if (ownerKey !== undefined) {
       const key = process.env.OWNER_KEY;
-      if (!key || key.length < 10) throw fail(500, "OWNER_KEY is not set in Vercel");
-      const ip = String(req.headers["x-forwarded-for"] || "x").split(",")[0];
-      const f = (ownerFails.get(ip) || []).filter(t => Date.now() - t < 15 * 60000);
-      if (f.length >= 6) throw fail(429, "too_many_tries");
-      if (!sameSecret(ownerKey, key)) { f.push(Date.now()); ownerFails.set(ip, f); throw fail(401, "wrong_password"); }
+      if (!key || key.length < 6) throw fail(500, "OWNER_KEY is not set in Vercel");
+      // Lockouts live in the database so they hold across every server instance:
+      // 5 wrong tries from one device/network → 15 min; 20 wrong tries from anywhere in 1 hour → 1 hour.
+      const ip = String(req.headers["x-forwarded-for"] || "x").split(",")[0].trim();
+      const k = "owner:" + sha(ip).slice(0, 24);
+      const lock = await q(`select
+          (select count(*)::int from login_fails where k = $1 and at > now() - interval '15 minutes') as mine,
+          (select count(*)::int from login_fails where k like 'owner:%' and at > now() - interval '1 hour') as all_`, [k]);
+      if (lock[0].mine >= 5 || lock[0].all_ >= 20) throw fail(429, "too_many_tries");
+      if (!sameSecret(ownerKey, key)) {
+        await q(`insert into login_fails (k) values ($1)`, [k]);
+        throw fail(401, "wrong_password");
+      }
+      await q(`delete from login_fails where k = $1 or at < now() - interval '1 day'`, [k]);
       return { session: sign({ t: "s", sid: 0, role: "owner", name: "Owner", exp: Date.now() + SESSION_H * 3600e3 }), role: "owner", name: "Owner" };
     }
     const r = await q(`select * from staff where name = $1 and active`, [clip(name, 40)]);

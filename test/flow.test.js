@@ -8,7 +8,7 @@ import crypto from "node:crypto";
 import assert from "node:assert/strict";
 
 process.env.APP_SECRET = "test-secret-test-secret-123456";
-process.env.OWNER_KEY = "owner-pass-123";
+process.env.OWNER_KEY = "test-owner-pw";
 const lib = await import("../api/_lib.js");
 const member = (await import("../api/member.js")).default;
 const staff = (await import("../api/staff.js")).default;
@@ -74,7 +74,7 @@ const openAllDay = async owner => S({ action: "saveSettings", session: owner, se
 console.log("AURA Coffee Pass · flow test");
 
 assert.equal((await S({ action: "login", ownerKey: "nope" })).status, 401); ok("owner wrong password refused");
-const owner = (await S({ action: "login", ownerKey: "owner-pass-123" })).session; assert.ok(owner); ok("owner logs in");
+const owner = (await S({ action: "login", ownerKey: "test-owner-pw" })).session; assert.ok(owner); ok("owner logs in");
 await openAllDay(owner);
 
 assert.equal((await S({ action: "staffSave", session: owner, name: "Rita", pin: "12" })).status, 400); ok("short PIN refused");
@@ -163,4 +163,6 @@ const sr = await S({ action: "search", session: rita, q: "kar" }); assert.equal(
 for (let i = 0; i < 5; i++) await S({ action: "login", name: "Rita", pin: "111111" });
 assert.equal((await S({ action: "login", name: "Rita", pin: "246810" })).status, 429); ok("5 wrong PINs lock the account for 15 min");
 
+for (let i = 0; i < 5; i++) await S({ action: "login", ownerKey: "guess" + i });
+assert.equal((await S({ action: "login", ownerKey: "test-owner-pw" })).status, 429); ok("5 wrong owner passwords lock owner login for 15 min");
 console.log(`\n${pass} checks passed`);
