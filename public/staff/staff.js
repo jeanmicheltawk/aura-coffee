@@ -9,7 +9,7 @@
     en: {
       staffSub: "Coffee · staff", tScan: "Scan", tSell: "New pass", tMembers: "Members", tOwner: "Owner",
       hello: "Who's at the counter?", pin: "Enter your 6-digit PIN", ownerLogin: "Owner login", staffLogin: "Staff login",
-      ownerPw: "Owner password", enter: "Enter", noStaff: "No staff yet. The owner adds staff from Owner → Staff.", logout: "Log out",
+      ownerPw: "Owner password", enter: "Enter", retry: "Try again", notReady: "The system isn't reachable right now. Check the internet, or ask the owner.", noStaff: "No staff yet. The owner adds staff from Owner → Staff.", logout: "Log out",
       servedToday: "Coffees served today", open: "Open", closed: "Closed",
       startScan: "Start scanning", stopScan: "Stop", camHelp: "Point the camera at the customer's card.",
       camDenied: "Camera blocked. Allow the camera for this site in your browser settings.",
@@ -52,7 +52,7 @@
     ar: {
       staffSub: "القهوة · الفريق", tScan: "مسح", tSell: "بطاقة جديدة", tMembers: "الأعضاء", tOwner: "المالك",
       hello: "مين عالكاونتر؟", pin: "أدخل الرمز من ٦ أرقام", ownerLogin: "دخول المالك", staffLogin: "دخول الفريق",
-      ownerPw: "كلمة سر المالك", enter: "دخول", noStaff: "لا يوجد فريق بعد. يضيفهم المالك من المالك ← الفريق.", logout: "خروج",
+      ownerPw: "كلمة سر المالك", enter: "دخول", retry: "حاول مجدداً", notReady: "النظام غير متاح حالياً. تحقق من الإنترنت أو اسأل المالك.", noStaff: "لا يوجد فريق بعد. يضيفهم المالك من المالك ← الفريق.", logout: "خروج",
       servedToday: "فناجين اليوم", open: "مفتوح", closed: "مغلق",
       startScan: "ابدأ المسح", stopScan: "إيقاف", camHelp: "وجّه الكاميرا نحو بطاقة الزبون.",
       camDenied: "الكاميرا محجوبة. اسمح بالكاميرا لهذا الموقع من إعدادات المتصفح.",
@@ -167,7 +167,11 @@
         $("#pinArea").hidden = $("#pad").hidden = false;
       });
       if (names.length === 1) $("#names button").click();
-    } catch (e) { oops(e); }
+    } catch (e) {
+      $("#names").innerHTML = `<div class="stack" style="justify-items:center"><p class="mute">${e.code === "net" ? E("net") : t("notReady")}</p>
+        <button class="pill pill-sm pill-ghost" id="retry">${t("retry")}</button></div>`;
+      $("#retry").onclick = () => loginView();
+    }
     const dots = () => $("#dots").querySelectorAll("i").forEach((d, i) => d.classList.toggle("on", i < pin.length));
     $("#pad").onclick = async e => {
       const k = e.target.closest("button")?.dataset.k; if (k === undefined || !who) return;
