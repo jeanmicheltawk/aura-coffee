@@ -1,0 +1,24 @@
+{
+  "name": "aura-coffee",
+  "private": true,
+  "type": "module",
+  "description": "AURA Coffee Pass: $10 cash, one free coffee a day (8AM-12PM Beirut) for a year. Passkey-locked member card + staff scanner + owner panel.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node test/flow.test.js",
+    "dev": "node test/devserver.js"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.0",
+    "@simplewebauthn/server": "^13.2.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.3.0",
+    "@simplewebauthn/browser": "^13.3.0",
+    "cbor-x": "^1.6.0",
+    "jsqr": "^1.4.0",
+    "qrcode-generator": "^2.0.4"
+  }
+}

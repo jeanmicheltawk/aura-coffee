@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AURA Coffee · Staff</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1E1B24">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="AURA Staff">
+  <link rel="manifest" href="/staff/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,800..900&family=Figtree:wght@400;500;600;700;800&family=Fredoka:wght@700&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/staff/staff.css">
+</head>
+<body>
+  <header class="sbar">
+    <span class="mark"><i>A</i><i>U</i><i>R</i><i>A</i><small data-i18n="staffSub">Coffee · staff</small></span>
+    <div class="sbar-end">
+      <button class="lang" id="lang" aria-label="عربي">ع</button>
+      <button class="who-btn" id="logout" hidden></button>
+    </div>
+  </header>
+
+  <main class="smain" id="main"></main>
+
+  <nav class="tabs" id="tabs" hidden aria-label="Sections">
+    <button data-tab="scan"><svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg><span data-i18n="tScan">Scan</span></button>
+    <button data-tab="sell"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="tSell">New pass</span></button>
+    <button data-tab="members"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.4 3.2-5 6-5s5.2 1.6 6 5M16 4.5a3.5 3.5 0 0 1 0 7M18 15c1.6.6 2.6 2.2 3 5"/></svg><span data-i18n="tMembers">Members</span></button>
+    <button data-tab="owner" data-owner hidden><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-i18n="tOwner">Owner</span></button>
+  </nav>
+
+  <div class="sheet" id="sheet" hidden><div class="sheet-in" id="sheetIn"></div></div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="/vendor/qrcode.js"></script>
+  <script src="/vendor/jsQR.js"></script>
+  <script src="/staff/staff.js"></script>
+</body>
+</html>

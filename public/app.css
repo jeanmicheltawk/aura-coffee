@@ -1,0 +1,56 @@
+/* AURA Coffee Pass · shared styles. Brand from the AURA Board Games site: paper, four game colours, Archivo/Figtree, Cairo in Arabic. */
+:root{
+  --paper:#F7F4EE; --card:#fff; --ink:#1E1B24; --mute:#6E6A75; --line:rgba(30,27,36,.12);
+  --purple:#7B1C80; --blue:#0081C9; --yellow:#F2A100; --red:#DC0000; --green:#0E8A4F;
+  --r:22px; --shadow:0 1px 2px rgba(30,27,36,.06),0 14px 40px -14px rgba(30,27,36,.28);
+  --head:'Archivo',system-ui,sans-serif; --body:'Figtree',system-ui,sans-serif;
+}
+html[lang=ar]{ --head:'Cairo',system-ui,sans-serif; --body:'Cairo',system-ui,sans-serif; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--body);min-height:100dvh;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .38 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+img,svg,canvas{display:block}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:10px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.mark{direction:ltr;font:700 26px/1 'Fredoka',var(--body);letter-spacing:-.02em;display:inline-flex;align-items:baseline;text-decoration:none;color:var(--ink)}
+.mark i{font-style:normal}
+.mark i:nth-child(1){color:var(--red)}.mark i:nth-child(2){color:var(--blue)}.mark i:nth-child(3){color:var(--yellow)}.mark i:nth-child(4){color:var(--purple)}
+.mark small{font:700 8px/1 var(--body);letter-spacing:.2em;margin-inline-start:8px;align-self:center;text-transform:uppercase;border-block:1px solid currentColor;padding:3px 0}
+
+.h{font-family:var(--head);font-weight:900;font-stretch:118%;text-transform:uppercase;letter-spacing:-.01em;line-height:.95}
+html[lang=ar] .h{font-stretch:100%;line-height:1.2;letter-spacing:0}
+.kicker{font:700 11px/1.2 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+html[lang=ar] .kicker{letter-spacing:0;font-size:13px}
+.mute{color:var(--mute)}
+.num{font-variant-numeric:tabular-nums}
+
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;
+  font:700 16px/1 var(--body);border:1px solid var(--ink);background:var(--ink);color:#fff;transition:transform .2s,opacity .2s;text-decoration:none}
+.pill:active{transform:scale(.97)}
+.pill[disabled]{opacity:.45;pointer-events:none}
+.pill-ghost{background:transparent;color:var(--ink)}
+.pill-purple{background:var(--purple);border-color:var(--purple)}
+.pill-sm{min-height:40px;padding:0 16px;font-size:14px}
+.pill-block{width:100%}
+.lang{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font:700 15px/1 'Cairo',var(--body)}
+html[lang=ar] .lang{font-family:var(--body)}
+
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font:700 12px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+html[lang=ar] .field label{letter-spacing:0;font-size:13px}
+.field input,.field select{width:100%;min-height:50px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:#fff;font-size:17px}
+.field input:focus,.field select:focus{outline:none;border-color:var(--ink)}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;z-index:100;
+  background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-weight:600;font-size:14px;transition:.3s;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid currentColor;border-right-color:transparent;animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}

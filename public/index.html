@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AURA Coffee Pass</title>
+  <meta name="description" content="Your AURA Coffee Pass: one free coffee every morning, 8 AM to 12 PM, for a year.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#F7F4EE">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="AURA Coffee">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,800..900&family=Figtree:wght@400;500;600;700;800&family=Fredoka:wght@700&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/card.css">
+</head>
+<body>
+  <header class="top">
+    <span class="mark" aria-label="AURA"><i>A</i><i>U</i><i>R</i><i>A</i><small data-i18n="brandSub">Coffee pass</small></span>
+    <button class="lang" id="lang" aria-label="عربي">ع</button>
+  </header>
+
+  <main class="wrap">
+    <!-- the card: always on screen, its face changes with the state -->
+    <div class="stage" id="stage">
+      <article class="card" id="card" aria-live="polite">
+        <div class="blobs" aria-hidden="true">
+          <span class="b b1"></span><span class="b b2"></span><span class="b b3"></span><span class="b b4"></span>
+        </div>
+        <div class="sheen" aria-hidden="true"></div>
+        <div class="card-top">
+          <span class="mark mark-sm"><i>A</i><i>U</i><i>R</i><i>A</i></span>
+          <span class="chip" id="chip" data-i18n="chipYear">1 year · 1 coffee a day</span>
+        </div>
+
+        <div class="face" id="face">
+          <!-- filled by card.js -->
+        </div>
+
+        <div class="card-foot">
+          <div class="who">
+            <img id="photo" alt="" hidden>
+            <div>
+              <b id="name" data-i18n="cardTitle">Coffee Pass</b>
+              <span id="sub" class="num" data-i18n="cardSub">8 AM – 12 PM · Jounieh</span>
+            </div>
+          </div>
+          <div class="clock num" id="clock" aria-hidden="true">--:--:--</div>
+        </div>
+      </article>
+    </div>
+
+    <section class="panel" id="panel"></section>
+  </main>
+
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="/vendor/webauthn.js"></script>
+  <script src="/vendor/qrcode.js"></script>
+  <script src="/card.js"></script>
+</body>
+</html>
